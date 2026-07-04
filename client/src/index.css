@@ -1,0 +1,495 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme="dark"] {
+  --bg-primary: #0f0f1a;
+  --bg-secondary: #1a1a2e;
+  --bg-tertiary: #1f1b10;
+  
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-hover: rgba(255, 255, 255, 0.1);
+  
+  --card-bg: rgba(26, 26, 46, 0.6);
+  --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --card-border: rgba(255, 255, 255, 0.1);
+  
+  --input-bg: #1f1b10;
+  --input-border: #4d4632;
+  --input-text: #eae2cf;
+  --input-focus-ring: rgba(254, 95, 0, 0.2);
+  
+  --dot-color: #ffffff;
+  --dot-opacity: 0.03;
+  
+  --accent-primary: #ffd400;
+  --accent-secondary: #fe5f00;
+  --accent-success: #00dbe8;
+  --accent-danger: #ff4757;
+  --accent-warning: #ffa502;
+  
+  --text-primary: #fff3d6;
+  --text-secondary: #d0c6ab;
+  --text-muted: rgba(208, 198, 171, 0.5);
+  
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
+[data-theme="light"] {
+  --bg-primary: #f5f1ea;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #e8e1d5;
+  
+  --glass: rgba(0, 0, 0, 0.03);
+  --glass-border: rgba(0, 0, 0, 0.1);
+  --glass-hover: rgba(0, 0, 0, 0.05);
+  
+  --card-bg: rgba(255, 255, 255, 0.75);
+  --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+  --card-border: rgba(0, 0, 0, 0.08);
+  
+  --input-bg: #faf7f2;
+  --input-border: #d4c9b5;
+  --input-text: #2d2416;
+  --input-focus-ring: rgba(254, 95, 0, 0.25);
+  
+  --dot-color: #2d2416;
+  --dot-opacity: 0.02;
+  
+  --accent-primary: #e6a800;
+  --accent-secondary: #e65500;
+  --accent-success: #009ca8;
+  --accent-danger: #e63946;
+  --accent-warning: #e69200;
+  
+  --text-primary: #2d2416;
+  --text-secondary: #6b5e4a;
+  --text-muted: rgba(107, 94, 74, 0.5);
+  
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Utilities */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.h-screen { height: 100vh; }
+.w-full { width: 100%; }
+.bg-primary { background-color: var(--bg-primary); }
+.bg-secondary { background-color: var(--bg-secondary); }
+.bg-tertiary { background-color: var(--bg-tertiary); }
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-muted { color: var(--text-muted); }
+
+/* Glassmorphism Classes */
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+}
+
+.glass-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-primary);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Gradients */
+.text-gradient {
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bg-gradient {
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+}
+
+/* Loader */
+.loader {
+  width: 48px;
+  height: 48px;
+  border: 5px solid var(--glass-border);
+  border-bottom-color: var(--accent-primary);
+  border-radius: 50%;
+  display: inline-block;
+  box-sizing: border-box;
+  animation: rotation 1s linear infinite;
+}
+
+@keyframes rotation {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Form Elements - only apply to non-login/register forms by default */
+input:not([class*="pl-["]):not(.floating-label-input input),
+select:not([class*="pl-["]),
+textarea:not([class*="pl-["]) {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+input:not([class*="pl-["]):focus,
+select:not([class*="pl-["]):focus,
+textarea:not([class*="pl-["]):focus {
+  border-color: var(--accent-secondary);
+  box-shadow: 0 0 0 2px var(--input-focus-ring);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--text-secondary);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+/* ========== FLOATING LABEL SYSTEM ========== */
+.floating-label-input {
+  position: relative;
+}
+
+.floating-label-input input {
+  cursor: pointer;
+}
+
+.floating-label-input input:focus,
+.floating-label-input input:not(:placeholder-shown) {
+  cursor: text;
+}
+
+/* Label default state */
+.floating-label-input label {
+  position: absolute;
+  left: 52px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  font-size: 16px;
+  font-weight: 400;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Label floating state - when focused or has content */
+.floating-label-input:focus-within label,
+.floating-label-input input:not(:placeholder-shown) + label {
+  top: 0;
+  transform: translateY(-70%) scale(0.75);
+  color: var(--accent-primary);
+  font-weight: 600;
+  left: 52px;
+}
+
+/* Input hover glow */
+.floating-label-input:hover input {
+  border-color: var(--accent-secondary);
+  box-shadow: 0 0 12px rgba(254, 95, 0, 0.08);
+}
+
+/* Input focus glow */
+.floating-label-input:focus-within input {
+  border-color: var(--accent-secondary);
+  box-shadow: 0 0 16px rgba(254, 95, 0, 0.15), 0 0 0 1px rgba(254, 95, 0, 0.3);
+}
+
+/* Icon color transition on focus */
+.floating-label-input:focus-within .input-icon {
+  color: var(--accent-secondary);
+}
+
+/* ========== KEYFRAME ANIMATIONS ========== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 50%, 90% { transform: translateX(-6px); }
+  30%, 70% { transform: translateX(6px); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(255, 212, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 32px rgba(255, 212, 0, 0.55), 0 0 48px rgba(254, 95, 0, 0.15);
+  }
+}
+
+@keyframes bgPulse {
+  0%, 100% { opacity: 0.05; }
+  50% { opacity: 0.1; }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ========== ANIMATION UTILITY CLASSES ========== */
+.animate-fadeInUp {
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fadeInDown {
+  animation: fadeInDown 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-shake {
+  animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2.5s ease-in-out infinite;
+}
+
+.animate-slideIn {
+  animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-spin-slow {
+  animation: spin 1.5s linear infinite;
+}
+
+/* Staggered children animation delays */
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+.stagger-5 { animation-delay: 0.25s; }
+
+/* ========== BUTTON INTERACTIONS ========== */
+.btn-submit {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-submit::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.15) 50%, transparent 100%);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+
+.btn-submit:hover::after {
+  transform: translateX(100%);
+}
+
+.btn-submit:active {
+  transform: scale(0.97) !important;
+}
+
+/* ========== CHECKBOX STYLING ========== */
+.custom-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  display: inline-block;
+  width: 18px !important;
+  height: 18px;
+  min-width: 18px;
+  min-height: 18px;
+  max-width: 18px;
+  border: 2px solid var(--input-border);
+  border-radius: 4px;
+  background: var(--input-bg);
+  cursor: pointer;
+  position: relative;
+  transition: all 0.25s ease;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  vertical-align: middle;
+}
+
+.custom-checkbox:hover {
+  border-color: var(--accent-secondary);
+  box-shadow: 0 0 8px rgba(254, 95, 0, 0.2);
+}
+
+.custom-checkbox:focus-visible {
+  outline: 2px solid var(--accent-secondary);
+  outline-offset: 2px;
+}
+
+.custom-checkbox:checked {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+.custom-checkbox:checked::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 6px;
+  height: 10px;
+  border: solid #231b00;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.custom-checkbox:checked:hover {
+  border-color: #ffe066;
+  background: #ffe066;
+}
+
+/* ========== POINTER EVENTS HELPERS ========== */
+.pointer-events-all {
+  pointer-events: all;
+}
+
+/* ========== ERROR TOAST ========== */
+.error-toast {
+  animation: fadeInDown 0.4s ease forwards, shake 0.5s ease 0.4s;
+}
+
+/* ========== FOCUS VISIBLE OUTLINE ========== */
+*:focus-visible {
+  outline: none;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary); 
+}
+ 
+::-webkit-scrollbar-thumb {
+  background: var(--bg-tertiary); 
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--glass-border); 
+}
+
+/* Custom styles for Login Page */
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+.login-glass-card {
+    background: rgba(26, 26, 46, 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+.login-glass-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+}
+.glow-yellow:hover {
+    box-shadow: 0 0 20px rgba(255, 212, 0, 0.4);
+}
+@keyframes float {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    33% { transform: translate(2% , 5%) rotate(2deg); }
+    66% { transform: translate(-2%, 3%) rotate(-1deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+}
+.animate-float {
+    animation: float 15s ease-in-out infinite;
+}
